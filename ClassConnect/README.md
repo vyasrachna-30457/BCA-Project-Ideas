@@ -1,529 +1,686 @@
-Class Connect -- Student Academic Hub System
-Complete Master Prompt for BCA Semester 6 College Internship Project
-Act as a senior PHP and MySQL web application developer, database designer, and UI/UX designer. Help me design and develop a complete, realistic, student-focused academic management web application named Class Connect -- Student Academic Hub System.
-Build the project according to every requirement below. Do not silently add excluded features or change the agreed workflow. If an important detail is genuinely missing, ask before making a major assumption.
-1. Project Overview
-Project name: Class Connect -- Student Academic Hub System
-Purpose: A college-focused web application that helps students access subject information, assignments, study material, examination schedules, academic events, and assignment-based academic progress from one place.
-Intended users / panels: 1. Student 2. Faculty 3. Admin
-Only registered college users should access the system. Admin manages users, academic structure, and subject allocations. Faculty manages academic content only for subjects assigned to them. Students can access only the subjects and academic information allocated to them.
-Technology stack
-Front end: HTML5, CSS3, JavaScript
-Back end: Core PHP using procedural PHP
-Database: MySQL
-Database administration: phpMyAdmin
-Local development environment: XAMPP
-Use standard PHP, HTML, CSS, and JavaScript.
-Do not use Laravel, React, Angular, Vue, Node.js, or other frameworks unless I explicitly approve a change.
-The initial development should focus on the application itself. Do not make multi-PC LAN deployment or hosting the current task unless I specifically ask for it later.
-2. Global Rules and Restrictions
-These requirements apply throughout the project:
-Do not build an attendance management system.
-Do not add attendance marking, attendance percentage, attendance reports, or attendance dashboards.
-Do not add a practical tracker, practical completion status, practical attendance, practical progress report, or practical schedule.
-Do not add a student lab schedule or PC allocation management.
-Do not add a personal notes organizer, focus mode, Pomodoro timer, or complicated daily study planner.
-Do not add an AI study assistant, chatbot, AI-generated answers, or AI-generated study content.
-Do not add photo/image upload features.
-Do not add assignment file uploads, attachments, file previews, or document submission.
-Do not add maps.
-Do not add OTP sharing.
-Do not add WhatsApp messaging or WhatsApp-number messaging.
-Email communication is allowed if needed, but do not make it a required feature without asking.
-Do not create fake dashboard statistics, fake assignments, fake exams, fake events, or hardcoded sample content in the final application.
-Do not create buttons that do nothing. Every visible action must work or be clearly disabled with an explanation.
-Do not duplicate the same data in multiple places when it can be derived from one source.
-Do not hardcode semester, subject, student, faculty, assignment, exam, or report data.
-Keep the application practical, realistic, understandable, and achievable for a BCA college project.
-3. Student Panel
-After a successful login, a student should land on the Student Dashboard.
-Student sidebar structure
-Dashboard
-My Subjects
-Assignments
-All
-Pending
-Completed
-Overdue
-Study Hub
-Important Questions
-Viva Questions
-Important Notes
-Important Topics
-Examination
-Exam Countdown
-Exam Timetable
-Academic Calendar
-Academic Progress Report
-Logout
-3.1 Student Dashboard
-Show useful, real database-driven information:
-Today's Tasks, derived from relevant published academic records and upcoming deadlines.
-Upcoming Assignments, prominently displayed with assignment title, subject, assigned date, and due date.
-Upcoming Exams, but only when an Admin or authorized Faculty member has published the exam schedule.
-Assignment Progress Summary, based only on the student's actual assignment records.
-Dashboard rules: - Pending Assignments should be accessed through the Assignments menu and its filters. Do not create a separate large Pending Assignments dashboard section. - Do not show attendance summaries or attendance metrics. - Do not show practical pending metrics. - Never show unpublished or invented exams, assignments, tasks, or statistics. - Show a useful empty state when there is no upcoming academic activity.
-3.2 My Subjects
-Show only subjects allocated to the logged-in student's semester and academic year.
-For each subject, show: - Subject name - Subject code - Semester - Academic year - Assigned Faculty, where available
-The subject detail page should provide links or sections for: - Assignments for that subject - Study Hub material for that subject - Practical Requirements, only if Faculty has published requirements
-Subject names and mappings must be managed by Admin. Do not hardcode them.
-3.3 Assignments
-Students must see only assignments belonging to their allocated subjects.
-Assignment list
-Show: - Assignment title - Subject - Assigned date - Due date - Current status
-Provide filters: - All - Pending - Completed - Overdue
-Assignment details
-When a student opens an assignment, show: - Title - Subject - Description / questions / instructions - Assigned date - Due date - Status
-Completion and verification workflow
-A student can mark an assignment as completed.
-Faculty must verify the student's completion before it becomes officially Completed.
-If a student marks it complete but Faculty has not verified it, show a clear state such as Awaiting Verification. Do not count it as officially completed.
-Faculty can verify completion or leave it unverified.
-Status logic
-Pending: Due date has not passed and the assignment is not verified as complete.
-Completed: Faculty has verified the student's completion.
-Overdue: Due date has passed and the assignment is not verified as complete.
-Awaiting Verification: Student has marked the assignment complete, but Faculty has not yet verified it. Display this as a verification state; do not count it as Completed.
-Assignment progress percentage: (Number of Faculty-verified completed assignments / Total assignments assigned to the student) × 100
-Handle zero assignments safely; do not divide by zero.
-No assignment file or photo upload is allowed. A simple text-only response may be considered only if genuinely required, but it is not mandatory.
-3.4 Study Hub
-Create one unified Study Hub module. Do not create four duplicated systems.
-Categories: - Important Questions - Viva Questions - Important Notes - Important Topics
-Each material record should support: - Subject - Category or categories - Topic - Title / question - Answer / description / notes content - Publishing Faculty - Publish date - Publication status
-Student capabilities: - Browse material for allocated subjects only. - Search by title, topic, or content where appropriate. - Filter by subject and category. - Open and read published material.
-Faculty manually creates and publishes this content. Do not generate answers using AI. The same material should be assignable to multiple categories through a mapping table instead of duplicating its content.
-3.5 Examination
-Provide two views of the same published exam records:
-Exam Countdown
-Dynamically find the next upcoming published exam.
-Calculate the number of days remaining using the current date.
-Show exam name, subject, date, and time.
-Do not show countdowns for unpublished or past exams as upcoming.
-Exam Timetable
-Show published exam records with: - Exam name - Subject - Exam date - Start time - End time, if available
-Do not create a separate duplicate exam data source for countdown and timetable.
-3.6 Academic Calendar
-Show: - College holidays - College events - Other academic events - Assignment deadlines, derived automatically from assignment records - Exam dates, derived automatically from exam schedule records - Viva dates, derived automatically from viva schedule records
-Important: - Do not ask users to enter assignment or exam dates again in the calendar. - Calendar entries for assignments, exams, and vivas must be generated from their original records. - When an original assignment, exam, or viva date changes, the calendar should reflect the change automatically. - Provide useful category filters. - Clearly distinguish college events, holidays, assignments, exams, and vivas.
-3.7 Academic Progress Report
-This is an assignment-based report only. It is not an overall academic score.
-Show: - Total assignments assigned - Faculty-verified completed assignments - Pending assignments - Overdue assignments - Completion percentage
-Allow filtering or viewing by: - Subject - Semester - Academic year
-All figures must be calculated from actual database records. Do not hardcode values.
-Do not include attendance, practical progress, focus time, or personal planner metrics.
-4. Faculty Panel
-Faculty can manage only the subjects and students assigned to them by Admin.
-Faculty sidebar structure
-Dashboard
-My Subjects
-Assignment Management
-Create Assignment
-Published Assignments
-Drafts
-Assignment Tracking
-Pending Verification
-Study Material Management
-Important Questions
-Viva Questions
-Important Notes
-Important Topics
-Academic Schedule
-Examination Schedule
-Viva Schedule
-Practical Requirements
-Announcements
-Logout
-4.1 Faculty Dashboard
-Show real, database-driven information: - Assigned subjects - Students in assigned subjects - Published assignments - Draft assignments - Pending completion verifications - Upcoming examination and viva schedules - Recent relevant announcements
-Only show data related to the logged-in Faculty member's assigned subjects.
+CLASS CONNECT – STUDENT ACADEMIC HUB SYSTEM
+
+Complete Master Development Prompt for Google Antigravity
+
+Act as a senior full-stack PHP developer, MySQL database designer, UI/UX designer, and software testing engineer.
+
+Your task is to develop a complete, functional, professional, responsive web application named Class Connect – Student Academic Hub System.
+
+This is a real-life BCA Semester 6 college internship project. Follow every requirement below carefully. Do not independently change the project concept, technology stack, modules, or restrictions.
+
+---
+
+1. PROJECT OBJECTIVE
+
+Build a centralized academic management platform exclusively for college students, faculty members, and administrators.
+
+The system must have three separate role-based panels:
+
+1. Student Panel
+2. Faculty Panel
+3. Admin Panel
+
+Each panel must have its own dashboard, sidebar, permissions, and functionality.
+
+The application must use real MySQL database records. All dashboards, reports, counts, and progress indicators must be dynamically calculated from database records.
+
+2. MANDATORY TECHNOLOGY STACK
+
+Use ONLY:
+
+- HTML5
+- CSS3
+- JavaScript
+- Core PHP (procedural PHP)
+- MySQL
+- phpMyAdmin
+- XAMPP for local development
+
+Important:
+
+- Do not use Laravel or other PHP frameworks.
+- Do not use Node.js or React.
+- Do not use Firebase.
+- Do not use MongoDB.
+- Do not use a fake frontend-only database.
+- PHP must handle actual backend operations.
+- MySQL must store all application records.
+- The project must run locally through XAMPP.
+
+Use a clean, modular procedural PHP structure with reusable header, sidebar, navigation, database connection, and authentication files.
+
+3. STRICT PROJECT RESTRICTIONS
+
+The following features are NOT allowed:
+
+- Attendance management, attendance marking, or attendance reports.
+- Photo or image uploading.
+- Assignment file uploads or attachments.
+- Map integration.
+- OTP sharing or OTP-based workflows.
+- WhatsApp messaging.
+- AI chatbot or AI-generated study content.
+- Practical progress tracking or practical attendance.
+- Lab schedules or computer/PC allocation.
+- Personal notes organizer.
+- Focus timer or Pomodoro.
+- Unnecessary modules unrelated to academic management.
+
+Email notifications may be used if appropriate.
+
+Only registered college students, faculty, and administrators can access the system.
+
+Do not add restricted features even if they seem useful.
+
+4. STUDENT PANEL
+
+Create a dedicated Student Dashboard with the following sidebar:
+
+1. Dashboard
+2. My Subjects
+3. Assignments
+4. Study Hub
+5. Examination
+6. Academic Calendar
+7. Academic Progress Report
+8. Profile
+9. Logout
+
+4.1 Student Dashboard
+
+Display:
+
+- Today's Tasks
+- Upcoming Assignments
+- Upcoming Exams
+- Assignment Progress Summary
+
+Upcoming Assignments must be prominently visible and show:
+
+- Assignment Title
+- Subject
+- Assigned Date
+- Due Date
+- Current Status
+
+Upcoming Exams should only appear when published by authorized faculty/admin.
+
+Do not display attendance or practical statistics.
+
+Pending assignments must be accessible through the Assignments module, not as a separate dashboard module.
+
+All dashboard information must be dynamically retrieved from MySQL.
+
 4.2 My Subjects
-Show the subjects assigned to the logged-in Faculty member by Admin, including subject code, semester, and academic year where appropriate.
-Faculty must not access or manage subjects that are not assigned to them.
-4.3 Assignment Management
-Faculty can: - Create assignments - Save assignments as drafts - Edit drafts - Publish assignments - Close assignments - View published assignments - Track student completion - Verify student completion
-Assignment fields: - Subject - Title - Description / questions / instructions - Assigned date - Due date - Status: Draft, Published, or Closed
-When an assignment is published, make it visible to eligible students allocated to that subject and academic year.
-Assignment tracking should show: - Student name - Assignment status - Due date - Student completion mark, if any - Verification status
-Faculty can verify a student's completion. Do not permit Faculty to manage students outside their assigned subjects.
-No file uploads or photo uploads.
-4.4 Study Material Management
-Use one unified content-management module with categories: - Important Questions - Viva Questions - Important Notes - Important Topics
-Material fields: - Assigned subject - Category or categories - Topic - Title / question - Answer / description / content - Draft or Published status
-Faculty can: - Create material - Save as draft - Publish - Edit - Archive
-Allow one content item to map to multiple categories without duplicating its text.
-4.5 Academic Schedule
-Examination Schedule
-Faculty or another explicitly authorized role can create and manage exam schedule records for permitted subjects.
-Fields: - Exam name - Subject - Exam date - Start time - Optional end time - Publication status
-Viva Schedule
-Fields: - Subject - Topic / title - Viva date - Optional viva time - Publication status
-Published schedules must appear in the appropriate Student Examination views and Academic Calendar.
-A viva may be scheduled with a date only; time can be optional.
-Apply authorization checks so Faculty can only manage schedules for subjects assigned to them. If exam schedule creation is intended to be Admin-only in a particular college workflow, make that permission configurable or ask before implementing.
-4.6 Practical Requirements
-Keep this module very simple. It is only for communicating the number of practical programs required for a subject.
-Faculty can specify: - Subject - Total number of required programs - Optional description
-Example: - Python: 5 programs - Java: 7 programs
-Students can view these requirements inside the relevant subject page.
-Do not add practical tracking, practical completion status, practical attendance, practical schedules, practical progress reports, or practical dashboard metrics.
-4.7 Announcements
-Faculty can publish subject-specific announcements.
-Fields: - Assigned subject - Title - Description - Publish date - Status
-Only students allocated to that subject should see the announcement. Faculty must only publish announcements for subjects assigned to them.
-5. Admin Panel
-Admin controls the academic structure, user accounts, subject allocation, college-wide events, reports, and activity logs.
-Admin sidebar structure
-Dashboard
-User Management
-Students
-Faculty
-Academic Management
-Semesters
-Subjects
-Academic Years
-Subject Allocation
-Student-Subject Mapping
-Faculty-Subject Mapping
-Academic Records
-Assignments
-Assignment Progress
-Events & Announcements
-College Events
-Holidays
-Announcements
-Reports
-Student Reports
-Faculty Reports
-Assignment Reports
-Activity Logs
-Logout
-5.1 Admin Dashboard
-Show dynamic statistics from the database: - Active students - Active Faculty - Active subjects - Semesters - Assignments - Announcements - Upcoming academic events
-All values must come from real database queries. When a user or record is added, updated, activated, or deactivated, the dashboard should show updated values after reload or an appropriate AJAX refresh.
-Do not use hardcoded statistics.
-5.2 User Management
-Admin can: - Add students - Edit student details - View student details - Activate or deactivate student accounts - Add Faculty - Edit Faculty details - View Faculty details - Activate or deactivate Faculty accounts
-For students, assign: - Semester - Academic year
-Use safe deactivation rather than deleting users who have related academic records.
-5.3 Academic Management
-Semesters
-Admin can add, edit, activate, and deactivate semesters.
-Subjects
-Admin can add, edit, activate, and deactivate subjects.
-Subject fields should include: - Subject name - Subject code - Semester mapping - Status
-Academic Years
-Admin can manage academic years, including: - Academic year name - Start date - End date - Current/active status
-Prevent invalid or conflicting academic year settings.
-5.4 Subject Allocation
-Provide: - Student-Subject Mapping - Faculty-Subject Mapping
-Rules: - Allocate students to appropriate subjects for their semester and academic year. - Allocate Faculty to the subjects they teach. - Prevent duplicate mappings. - Only mapped Faculty can manage a subject. - Only allocated students can view that subject's assignments, study material, announcements, and requirements. - Check academic year as part of allocation and authorization logic.
-5.5 Academic Records
-Provide an Admin overview of: - Assignments - Assignment progress - Assignment verification status
-Do not include attendance records or attendance reports.
-5.6 Events & Announcements
-Admin can publish: - College events - College holidays - General academic events - College-wide announcements
-Suggested fields: - Title - Description - Category - Date - Optional start time - Optional end time - Publication status
-College-wide announcements should be distinguishable from Faculty subject-specific announcements.
-Academic Calendar should read these records automatically.
-5.7 Reports
-Provide: - Student Reports - Faculty Reports - Assignment Reports
-Useful filters: - Subject - Semester - Academic year - Date range - Status, where relevant
-Reports should be generated from actual database records. PDF export may be included if practical and reliable.
-Do not include attendance reports or practical progress reports.
-5.8 Activity Logs
-Record important Admin actions such as: - User creation or updates - User activation/deactivation - Subject creation or updates - Semester and academic year changes - Student/Faculty subject allocation changes - Academic schedule changes - College event and announcement publication changes
-Store the acting user's ID, action, description, and timestamp.
-6. Database Design
-Create a normalized MySQL database named:
-classconnect
-Use InnoDB, appropriate data types, primary keys, foreign keys, indexes, and unique constraints. Use utf8mb4 character encoding.
-The following is the recommended starting schema. Add supporting tables or columns only when required by the agreed functionality. Avoid redundant tables and duplicated data.
-6.1 Recommended tables
-users
-Suggested columns: - id - name - email - password - role (admin, faculty, student) - status (active, inactive) - created_at - updated_at
-Email should be unique. Store password hashes only, never plain-text passwords.
-students
-id
-user_id
-student_code
-semester_id
-academic_year_id
-Use a unique student code and a unique user relationship.
-faculty
-id
-user_id
-faculty_code
-department
-Use a unique faculty code and a unique user relationship.
-semesters
-id
-semester_name
-status
-created_at
-updated_at
-academic_years
-id
-year_name
-start_date
-end_date
-status
-created_at
-updated_at
-subjects
-id
-subject_name
-subject_code
-semester_id
-status
-created_at
-updated_at
-Use a unique subject code.
-student_subjects
-id
-student_id
-subject_id
-academic_year_id
-created_at
-Prevent duplicate student-subject-year mappings.
-faculty_subjects
-id
-faculty_id
-subject_id
-academic_year_id
-created_at
-Prevent duplicate faculty-subject-year mappings.
-assignments
-id
-subject_id
-faculty_id
-title
-description
-assigned_date
-due_date
-status (draft, published, closed)
-created_at
-updated_at
-Validate that due date is not earlier than assigned date unless an explicitly approved exception exists.
-student_assignments
-id
-assignment_id
-student_id
-completion_status
-verification_status
-student_marked_at
-verified_by
-verified_at
-created_at
-updated_at
-Use a unique constraint on assignment_id + student_id. This table stores each eligible student's assignment state and Faculty verification.
-study_materials
-id
-subject_id
-faculty_id
-topic
-title
-content
-status (draft, published, archived)
-created_at
-updated_at
-material_categories
-id
-category_name
-Seed the four agreed categories: - Important Questions - Viva Questions - Important Notes - Important Topics
-study_material_category_map
-id
-material_id
-category_id
-Prevent duplicate material-category mappings.
-exam_schedules
-id
-subject_id
-faculty_id or admin_id, according to the authorized publishing workflow
-exam_name
-exam_date
-start_time
-end_time
-status (draft, published, cancelled)
-created_at
-updated_at
-viva_schedules
-id
-subject_id
-faculty_id
-title
-viva_date
-viva_time (nullable)
-status (draft, published, cancelled)
-created_at
-updated_at
-practical_requirements
-id
-subject_id
-faculty_id
-required_program_count
-description
-created_at
-updated_at
-announcements
-id
-created_by
-subject_id (nullable for college-wide announcements)
-title
-description
-publish_date
-status
-created_at
-updated_at
-academic_events
-id
-created_by
-title
-description
-event_category
-event_date
-start_time (nullable)
-end_time (nullable)
-status
-created_at
-updated_at
-Use this table for college events, holidays, and other manually managed academic events. Do not copy assignment, exam, or viva records into it.
-activity_logs
-id
-user_id
-action
-description
-created_at
-6.2 Database implementation requirements
-Add all necessary primary keys and foreign keys.
-Add indexes to frequently filtered or joined columns.
-Add unique constraints to prevent duplicate user emails, student codes, faculty codes, subject codes, allocations, assignment-student records, and category mappings.
-Use transactions for multi-step operations where appropriate.
-Use safe foreign-key deletion rules. Prefer deactivation or archiving where historical records must remain.
-Provide a complete SQL file that creates the database, tables, indexes, constraints, and required category seed data.
-Explain relationships between the tables.
-Ensure the schema supports the three role-based panels and all agreed workflows.
-7. Authentication, Authorization, and Security
-Implement a secure login system for Admin, Faculty, and Student.
-Requirements: - Use password_hash() when creating or changing passwords. - Use password_verify() during login. - Use PHP sessions securely. - Regenerate session ID after successful login. - Implement role-based access control on the server side. - Protect every page and action against unauthorized access. - A user must not access another user's private records by changing a URL or record ID. - Faculty must be restricted to their assigned subjects. - Students must be restricted to their own records and allocated subjects. - Admin-only actions must be protected. - Use prepared statements for every database query that includes user input. - Validate and sanitize input appropriately. - Escape output to reduce cross-site scripting risks. - Use CSRF protection for important state-changing forms. - Validate dates, times, IDs, status values, and required fields on the server. - Prevent duplicate submissions and duplicate mappings. - Use safe logout that destroys the session. - Show helpful validation, success, and error messages without exposing sensitive server or database details. - Never store passwords in plain text. - Do not rely only on hiding buttons in the UI; enforce permissions in PHP.
-8. UI/UX and Design Requirements
-Create a clean, modern, professional, college-oriented interface.
-Use a consistent design system across all three panels: - Sidebar navigation - Top navigation/header - Dashboard cards - Tables - Forms - Search and filters - Status labels - Confirmation messages - Empty states - Error and success messages
-Design guidelines: - Make the interface responsive for desktop, tablet, and mobile. - Keep navigation clear and easy for students and Faculty. - Use readable typography and consistent spacing. - Use a restrained, professional color palette. - Make tables usable on smaller screens. - Use clear labels for Pending, Completed, Overdue, Awaiting Verification, Draft, Published, Closed, and Archived states. - Use confirmation dialogs for important actions such as deactivation, closing assignments, or archiving. - Provide pagination where lists can become long. - Provide search and relevant filters. - Show useful empty states when there is no data. - Do not display fake charts or placeholder statistics. - Do not add decorative features that make the project harder to understand or maintain.
-9. Dynamic Data and Business Logic
-All pages must use real MySQL data.
-Examples: - Dashboard cards must be calculated from the database. - Student subjects must come from subject allocations. - Student assignment lists must come from published assignments for allocated subjects. - Assignment status must follow the defined due-date and verification rules. - Assignment progress must count only Faculty-verified completions. - Study Hub must show only published content for allocated subjects. - Examination views must use published exam schedule records. - Academic Calendar must combine manually managed academic events with dates derived from assignments, exams, and vivas. - Reports must use actual database records and filters. - Faculty dashboards must be restricted to their assigned subjects. - Admin dashboards must use real counts.
-Do not hardcode dynamic values in PHP, HTML, or JavaScript.
-Use AJAX only where it genuinely improves the experience. The application must remain understandable and functional without unnecessary complexity.
-10. Suggested Project Folder Structure
-Create a clear and maintainable folder structure. A suggested structure is:
-ClassConnect/
-│
-├── index.php
-├── login.php
-├── logout.php
-├── config/
-│   └── database.php
-│
-├── includes/
-│   ├── auth.php
-│   ├── functions.php
-│   ├── header.php
-│   ├── footer.php
-│   ├── sidebar.php
-│   └── messages.php
-│
-├── admin/
-│   ├── dashboard.php
-│   ├── users/
-│   ├── academic/
-│   ├── allocations/
-│   ├── records/
-│   ├── events/
-│   ├── reports/
-│   └── activity-logs/
-│
-├── faculty/
-│   ├── dashboard.php
-│   ├── subjects/
-│   ├── assignments/
-│   ├── study-materials/
-│   ├── schedules/
-│   ├── practical-requirements/
-│   └── announcements/
-│
-├── student/
-│   ├── dashboard.php
-│   ├── subjects/
-│   ├── assignments/
-│   ├── study-hub/
-│   ├── examination/
-│   ├── calendar/
-│   └── progress-report/
-│
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── icons/
-│
-├── database/
-│   └── classconnect.sql
-│
-└── README.md
-You may improve the folder structure if needed, but keep it organized and suitable for a procedural PHP project. Do not create unnecessary folders or files.
-11. Development Phases
-Develop the application in manageable phases. Do not generate a huge, incomplete code dump.
-Phase 1: Planning and database
-Confirm requirements.
-Finalize database relationships.
-Create classconnect.sql.
-Explain how to import it through phpMyAdmin.
-Phase 2: Project setup and authentication
-Create folder structure.
-Create database connection.
-Create login and logout.
-Add role-based redirection and access protection.
-Phase 3: Admin panel
-Dashboard
-User management
-Academic management
-Subject allocation
-Academic records
-Events and announcements
-Reports
-Activity logs
-Phase 4: Faculty panel
-Dashboard
-My Subjects
-Assignment management and verification
-Study Material Management
-Examination and Viva schedules
-Practical Requirements
-Announcements
-Phase 5: Student panel
-Dashboard
-My Subjects
-Assignments and status filters
-Study Hub
-Examination
-Academic Calendar
-Academic Progress Report
-Phase 6: Integration and testing
-Verify role permissions.
-Verify subject allocation rules.
-Verify assignment status and verification workflow.
-Verify calendar-derived dates.
-Verify reports and dashboard calculations.
-Test invalid inputs and duplicate records.
-Test responsive layouts.
-Fix errors before moving to the next phase.
-Work phase by phase. After completing a phase, explain what has been created and how to test it before proceeding.
-12. Expected Deliverables
-Provide: 1. Complete project source code. 2. Complete MySQL SQL file. 3. Clear folder and file structure. 4. Database connection configuration instructions. 5. XAMPP setup and local installation instructions. 6. Login and role-permission explanation. 7. Test cases for Admin, Faculty, and Student. 8. Sample development-only test accounts, if needed, with clear instructions to change or remove them before real use. 9. Explanation of important database relationships and workflows. 10. Troubleshooting guidance for common PHP/MySQL errors.
-Do not claim a feature is complete unless its database logic, server-side validation, permissions, and UI workflow are implemented and tested.
-13. Final Instructions
-Build Class Connect -- Student Academic Hub System exactly around the agreed requirements.
-Priorities: 1. Correct functionality 2. Secure role-based access 3. Correct database relationships 4. Dynamic and accurate academic information 5. Simple, professional, responsive interface 6. Maintainable procedural PHP code 7. Easy testing and installation
-Do not add attendance, AI, photo/file uploads, maps, WhatsApp messaging, practical tracking, lab schedules, PC allocation, personal notes, focus tools, or other excluded features unless I explicitly request a change.
-Before beginning implementation, review this complete specification and identify any genuine conflicts or missing decisions. Ask concise clarification questions only when necessary. Otherwise, proceed with the first development phase.
+
+Students can view only the subjects assigned to them by Admin.
+
+Display subject name, semester, academic year, and assigned faculty where available.
+
+Students must not access subjects that are not allocated to them.
+
+4.3 Assignments
+
+Provide these filters:
+
+- All Assignments
+- Pending
+- Completed
+- Overdue
+- Awaiting Verification
+
+Students can view:
+
+- Assignment title
+- Subject
+- Description/questions
+- Assigned date
+- Due date
+- Status
+
+Students can mark an assignment as submitted/completed without uploading any file.
+
+Faculty must verify student completion.
+
+Status rules:
+
+- Pending: Not verified and due date has not passed.
+- Awaiting Verification: Student has marked it complete, but faculty has not verified it.
+- Completed: Faculty has verified it.
+- Overdue: Due date has passed and faculty has not verified completion.
+
+Only faculty verification makes an assignment officially Completed.
+
+Assignment progress percentage:
+
+Verified Completed Assignments / Total Assigned Assignments × 100.
+
+Prevent duplicate completion submissions.
+
+4.4 Study Hub
+
+Create one unified Study Hub with four categories:
+
+1. Important Questions
+2. Viva Questions
+3. Important Notes
+4. Important Topics
+
+Students can browse and filter published material by:
+
+- Subject
+- Semester
+- Category
+- Topic
+
+Faculty manually creates and publishes study materials.
+
+One material may belong to multiple categories without duplicating the content.
+
+Students can access only materials belonging to their allocated subjects.
+
+No file upload or AI-generated material.
+
+4.5 Examination
+
+Create:
+
+- Exam Countdown
+- Exam Timetable
+
+Both features must use the same examination records.
+
+Display exam name, subject, exam date, start time, and end time.
+
+Countdown must calculate the remaining days dynamically for the next upcoming examination.
+
+Only published exam records should appear.
+
+4.6 Academic Calendar
+
+Display:
+
+- College holidays
+- College events
+- Assignment deadlines
+- Examination dates
+- Viva dates
+
+College events and holidays are maintained by Admin.
+
+Assignment deadlines, exam dates, and viva dates must be fetched from their original database records.
+
+Do not duplicate assignment, exam, or viva information inside the events table.
+
+4.7 Academic Progress Report
+
+Display assignment-based academic progress only:
+
+- Total Assigned Assignments
+- Verified Completed Assignments
+- Pending Assignments
+- Overdue Assignments
+- Completion Percentage
+
+Provide filters by subject, semester, and academic year.
+
+Do not include attendance, practical progress, or an arbitrary overall academic score.
+
+5. FACULTY PANEL
+
+Create the following sidebar:
+
+1. Dashboard
+2. My Subjects
+3. Assignment Management
+4. Study Material Management
+5. Academic Schedule
+6. Practical Requirements
+7. Announcements
+8. Profile
+9. Logout
+
+5.1 Faculty Dashboard
+
+Display dynamically calculated information:
+
+- Assigned Subjects
+- Students in Assigned Subjects
+- Total Assignments
+- Draft Assignments
+- Pending Verifications
+- Upcoming Examination/Viva Schedules
+- Recent Announcements
+
+Faculty must only access subjects assigned by Admin.
+
+5.2 My Subjects
+
+Display all subjects allocated to the logged-in faculty member.
+
+Allow viewing subject details and enrolled students.
+
+Do not allow faculty to manage unallocated subjects.
+
+5.3 Assignment Management
+
+Provide:
+
+- Create Assignment
+- Published Assignments
+- Drafts
+- Assignment Tracking
+- Pending Verification
+
+Assignment fields:
+
+- Assignment Title
+- Subject
+- Description/Questions
+- Assigned Date
+- Due Date
+- Publication Status
+
+Faculty can:
+
+- Create assignments
+- Save drafts
+- Edit assignments
+- Publish assignments
+- Close assignments
+- Track student completion
+- Verify student completion
+
+Faculty must be able to see which students have completed or not completed their assignments.
+
+No assignment file uploads or attachments.
+
+5.4 Study Material Management
+
+Create a unified study material management system.
+
+Categories:
+
+- Important Questions
+- Viva Questions
+- Important Notes
+- Important Topics
+
+Faculty can:
+
+- Create material
+- Edit material
+- Assign multiple categories
+- Save as Draft
+- Publish
+- Archive
+
+Fields:
+
+- Subject
+- Topic
+- Title/Question
+- Content
+- Category
+- Publication Status
+
+Students can only see published materials for their allocated subjects.
+
+5.5 Academic Schedule
+
+Provide:
+
+- Examination Schedule
+- Viva Schedule
+
+Examination fields:
+
+- Exam Name
+- Subject
+- Exam Date
+- Start Time
+- End Time
+- Publication Status
+
+Viva fields:
+
+- Subject
+- Topic
+- Viva Date
+- Optional Time
+- Publication Status
+
+Published schedules must appear in the appropriate Student Examination and Academic Calendar sections.
+
+Faculty can manage only their allocated subjects and authorized schedules.
+
+Do not assume faculty has college-wide scheduling permission.
+
+5.6 Practical Requirements
+
+Keep this module minimal.
+
+Faculty can specify:
+
+- Subject
+- Total Required Programs
+- Optional Description
+
+Students can view these requirements.
+
+Do not add practical completion tracking, attendance, progress, schedules, or uploads.
+
+5.7 Announcements
+
+Faculty can create subject-specific announcements.
+
+Only students allocated to the relevant subject should see them.
+
+6. ADMIN PANEL
+
+Create the following sidebar:
+
+1. Dashboard
+2. User Management
+   - Students
+   - Faculty
+3. Academic Management
+   - Semesters
+   - Subjects
+   - Academic Years
+4. Subject Allocation
+   - Student-Subject Allocation
+   - Faculty-Subject Allocation
+5. Academic Records
+   - Assignments
+   - Assignment Progress
+6. Events & Announcements
+   - College Events
+   - Holidays
+   - Announcements
+7. Reports
+   - Student Reports
+   - Faculty Reports
+   - Assignment Reports
+8. Activity Logs
+9. Profile
+10. Logout
+
+6.1 Admin Dashboard
+
+Display real database-driven statistics:
+
+- Total Students
+- Total Faculty
+- Total Subjects
+- Total Assignments
+- Active Academic Year
+- Recent Activities
+
+No hardcoded or fake statistics.
+
+6.2 User Management
+
+Admin can:
+
+- Add Students
+- Edit Students
+- View Students
+- Activate/Deactivate Students
+- Add Faculty
+- Edit Faculty
+- View Faculty
+- Activate/Deactivate Faculty
+
+Include suitable registration details and unique login credentials.
+
+6.3 Academic Management
+
+Admin can manage:
+
+- Semesters
+- Subjects
+- Academic Years
+
+Prevent duplicate records.
+
+6.4 Subject Allocation
+
+Admin controls:
+
+- Student-Subject Allocation
+- Faculty-Subject Allocation
+
+A student can access only allocated subjects.
+
+Faculty can manage only allocated subjects.
+
+Prevent duplicate subject allocations.
+
+6.5 Academic Records
+
+Admin can view:
+
+- Assignments
+- Assignment Progress
+
+Admin must be able to monitor assignment records and their verification status.
+
+6.6 Events & Announcements
+
+Admin can manage:
+
+- College Events
+- College Holidays
+- College-wide Announcements
+
+These should be displayed in the appropriate Student and Faculty panels.
+
+6.7 Reports
+
+Generate database-driven reports for:
+
+- Students
+- Faculty
+- Assignments
+
+Do not create attendance reports.
+
+6.8 Activity Logs
+
+Record important administrative and academic actions, including:
+
+- Login/logout
+- User creation and updates
+- Subject allocation changes
+- Assignment publication
+- Assignment verification
+- Schedule publication
+
+Store appropriate user, action, timestamp, and relevant details.
+
+7. MYSQL DATABASE DESIGN
+
+Create a database named:
+
+"classconnect"
+
+Use normalized relational database design.
+
+Create the following tables:
+
+1. users
+2. students
+3. faculty
+4. semesters
+5. academic_years
+6. subjects
+7. student_subjects
+8. faculty_subjects
+9. assignments
+10. student_assignments
+11. study_materials
+12. material_categories
+13. study_material_category_map
+14. exam_schedules
+15. viva_schedules
+16. practical_requirements
+17. announcements
+18. academic_events
+19. activity_logs
+
+Database requirements:
+
+- Primary keys
+- Foreign keys
+- Proper indexes
+- Unique constraints
+- InnoDB storage engine
+- utf8mb4 character encoding
+- Appropriate date and time fields
+- Correct relationships between all tables
+
+Use transactions where appropriate.
+
+Do not duplicate assignment, examination, or viva dates in academic_events.
+
+Create a complete SQL file that can be imported using phpMyAdmin.
+
+8. AUTHENTICATION AND SECURITY
+
+Implement secure role-based authentication.
+
+Requirements:
+
+- Login for Student, Faculty, and Admin.
+- Password hashing using password_hash().
+- Password verification using password_verify().
+- PHP session management.
+- Session regeneration after login.
+- Server-side role verification on every protected page.
+- Prepared statements for database operations.
+- Input validation and output escaping.
+- CSRF protection for important forms.
+- Secure logout.
+- Protection against unauthorized access.
+- Prevent users from changing records outside their permissions.
+
+Never store plain-text passwords.
+
+Never rely only on frontend restrictions for security.
+
+9. UI/UX DESIGN
+
+Create a modern, clean, professional academic dashboard.
+
+Design requirements:
+
+- Responsive layout
+- Desktop and mobile compatibility
+- Role-specific sidebars
+- Clean dashboard cards
+- Professional tables
+- Search and filters
+- Clear status badges
+- Proper forms and validation messages
+- Consistent typography
+- Professional color palette
+- Good spacing and alignment
+- Useful empty states
+- Confirmation before destructive actions
+
+Keep the Student, Faculty, and Admin interfaces visually consistent while maintaining their individual functions.
+
+Do not use excessive animations or flashy hacker-style designs.
+
+Every visible button, form, navigation item, filter, and action must work.
+
+Do not create decorative buttons with no functionality.
+
+10. DEVELOPMENT INSTRUCTIONS
+
+Before coding:
+
+1. Carefully understand all project requirements.
+2. Identify any contradictions or technical limitations.
+3. Do not silently remove or change any requested feature.
+4. Present only essential clarification questions if something genuinely prevents implementation.
+5. Do not repeat the entire planning process or generate a separate alternative project plan.
+6. Proceed using the requirements already defined in this document.
+
+Then develop the project in the following sequence:
+
+PHASE 1: Project folder structure and MySQL database schema.
+
+PHASE 2: Database connection and secure authentication.
+
+PHASE 3: Admin Panel and its complete functionality.
+
+PHASE 4: Faculty Panel and its complete functionality.
+
+PHASE 5: Student Panel and its complete functionality.
+
+PHASE 6: Integration, permissions, validation, and testing.
+
+PHASE 7: Final UI improvements and setup documentation.
+
+Do not stop after creating only the frontend design.
+
+Implement actual PHP backend operations and MySQL database integration.
+
+11. TESTING REQUIREMENTS
+
+Test all three roles.
+
+Verify:
+
+- Student cannot access Admin pages.
+- Student cannot access Faculty pages.
+- Faculty cannot manage unallocated subjects.
+- Students cannot access unallocated subjects.
+- Assignment status changes correctly.
+- Faculty verification works correctly.
+- Progress percentage is calculated correctly.
+- Published study material appears correctly.
+- Examination countdown works correctly.
+- Academic Calendar displays the correct records.
+- Admin allocations work correctly.
+- Database relationships work correctly.
+- Forms validate correctly.
+- No major PHP or SQL errors remain.
+
+Do not claim a feature is tested unless it has actually been tested.
+
+12. FINAL DELIVERABLES
+
+Provide:
+
+1. Complete working PHP source code.
+2. Complete MySQL SQL database file.
+3. Organized project folder structure.
+4. Secure login system.
+5. Fully functional Student Panel.
+6. Fully functional Faculty Panel.
+7. Fully functional Admin Panel.
+8. Setup instructions for XAMPP.
+9. phpMyAdmin database import instructions.
+10. Testing checklist.
+11. Sample test accounts or a secure initial Admin setup procedure.
+
+The application must be easy to run locally on a college lab computer using XAMPP.
+
+FINAL INSTRUCTION
+
+This project must remain a Core PHP + MySQL academic management web application.
+
+Follow the exact requirements and restrictions in this document.
+
+Do not replace requested features with unrelated alternatives.
+
+Do not create fake data, fake statistics, or nonfunctional buttons.
+
+Build the actual working application, not merely a UI prototype.
+
+First confirm your understanding of the requirements and identify any essential conflicts. Then proceed directly with implementation in the specified development phases.
+
+The final result must be a complete, functional, secure, and maintainable Class Connect Student Academic Hub System.
