@@ -684,3 +684,145 @@ Build the actual working application, not merely a UI prototype.
 First confirm your understanding of the requirements and identify any essential conflicts. Then proceed directly with implementation in the specified development phases.
 
 The final result must be a complete, functional, secure, and maintainable Class Connect Student Academic Hub System.
+
+13. SMART NOTIFICATION SYSTEM
+
+Implement a complete, database-driven Smart Notification System in all three panels: Student, Faculty, and Admin.
+
+13.1 Notification Menu Design
+
+Add a Notification Bell icon in the top navigation bar of all three panels.
+
+When clicked, it must open a notification dropdown or dedicated notification page.
+
+The notification interface must display:
+
+- Notification title
+- Short description
+- Date and time
+- Read/Unread status
+- Relevant module or subject where applicable
+
+Use a clean, professional, responsive design.
+
+13.2 Unread Notification Badge
+
+Display a small red notification badge beside the Notification Bell.
+
+The badge must show the exact number of unread notifications for the currently logged-in user.
+
+Examples:
+
+- 1 unread notification → red badge showing 1
+- 2 unread notifications → red badge showing 2
+- 5 unread notifications → red badge showing 5
+
+The count must be dynamically calculated from the MySQL database.
+
+When there are zero unread notifications, hide the badge completely.
+
+Do not display fake or hardcoded notification counts.
+
+For very large counts, use a readable format such as 99+.
+
+13.3 Read and Unread Functionality
+
+Each notification must have an individual read/unread status.
+
+When a user opens or clicks an unread notification:
+
+- Mark that notification as Read.
+- Update its status in the database.
+- Immediately update the unread badge count.
+- Remove its unread indicator.
+
+When all notifications have been read, hide the red badge and its number.
+
+Also provide a "Mark All as Read" option.
+
+Reading a notification must not delete it.
+
+Users must only be able to view and update their own notifications.
+
+13.4 Automatic Notifications
+
+Generate notifications automatically when relevant academic events occur.
+
+Student notifications:
+
+- New assignment published for an allocated subject.
+- Assignment due date approaching.
+- New examination schedule published.
+- New viva schedule published.
+- New study material published.
+- New subject-specific announcement.
+- New college-wide announcement.
+- Assignment completion verified by Faculty.
+
+Faculty notifications:
+
+- Student marks an assignment as completed and it awaits verification.
+- New relevant academic announcement.
+- Relevant academic schedule updates.
+
+Admin notifications:
+
+- Important system activities.
+- Relevant academic management updates.
+- Important user or administrative events.
+
+Avoid sending irrelevant notifications to users.
+
+Only notify students about subjects allocated to them.
+
+Faculty notifications must be limited to relevant assigned subjects and permitted activities.
+
+13.5 Notification Database
+
+Create a new MySQL table named "notifications".
+
+Suggested fields:
+
+- id
+- user_id
+- title
+- message
+- notification_type
+- related_record_id (nullable)
+- is_read (default 0)
+- created_at
+
+Use a foreign key to the users table and appropriate indexes for efficient unread notification counting.
+
+Ensure notifications are associated with the correct user.
+
+Prevent duplicate notifications for the same event and recipient.
+
+Use appropriate database transactions where necessary.
+
+13.6 Notification Management
+
+Provide:
+
+- View All Notifications
+- Unread Notifications
+- Read Notifications
+- Mark as Read
+- Mark All as Read
+
+Notifications should be displayed in newest-first order.
+
+Use pagination or reasonable loading limits when notification history becomes large.
+
+13.7 Important Rules
+
+- Notification count must update after reading a notification.
+- Notification data must persist in MySQL.
+- Do not use fake notification records.
+- Do not use only frontend JavaScript to maintain read/unread status.
+- Implement all permissions on the PHP backend.
+- Use AJAX/fetch where appropriate for smooth badge updates without unnecessary full-page reloads.
+- Email notifications are optional; the in-app notification system is mandatory.
+- Do not introduce WhatsApp messaging or OTP functionality.
+
+Implement and test the notification system across all three panels.
