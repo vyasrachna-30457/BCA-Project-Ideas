@@ -826,3 +826,227 @@ Use pagination or reasonable loading limits when notification history becomes la
 - Do not introduce WhatsApp messaging or OTP functionality.
 
 Implement and test the notification system across all three panels.
+
+14. ASSIGNMENT COMPLETION DECLARATION & FACULTY VERIFICATION WORKFLOW
+
+Implement a complete Assignment Completion Declaration and Faculty Verification System in the Class Connect application.
+
+This module must work together with the existing Assignment Management and Smart Notification System.
+
+IMPORTANT:
+Students are NOT allowed to upload assignment files, PDFs, Word documents, photos, or any other attachments.
+
+The system must use a completion declaration and manual Faculty verification process.
+
+14.1 Student Assignment Completion
+
+When a student completes an assigned academic task, provide a button named:
+
+"Mark as Completed"
+
+When the student clicks this button, display a confirmation dialog:
+
+"Are you sure you have completed this assignment?"
+
+Provide two options:
+
+- Yes, I Have Completed
+- Cancel
+
+If the student confirms:
+
+1. Save the completion declaration in the MySQL database.
+2. Record the student's ID and declaration date/time.
+3. Change the assignment status to "Awaiting Verification".
+4. Automatically notify the relevant Faculty member.
+5. Display the updated status in the Student Assignment section.
+
+Prevent duplicate completion declarations for the same assignment unless the Faculty has requested a correction.
+
+14.2 Faculty Completion Notification
+
+When a student declares an assignment as completed, automatically create an in-app notification for the Faculty member responsible for that subject.
+
+The notification must contain:
+
+- Student Name
+- Assignment Title
+- Subject Name
+- Completion Declaration Date and Time
+
+Example notification:
+
+"Rahul Patel has marked the assignment 'Normalization' as completed for Database Management System. Verification is required."
+
+The notification must appear in the Faculty Notification Bell with the unread notification count.
+
+Only the relevant Faculty member or authorized Faculty members assigned to that subject should receive this notification.
+
+14.3 Faculty Assignment Verification
+
+Create a "Pending Verification" section inside Faculty Assignment Management.
+
+When Faculty opens a completion request, display:
+
+- Student Name
+- Student ID
+- Assignment Title
+- Subject Name
+- Assigned Date
+- Due Date
+- Student Completion Declaration Date
+
+Faculty must be able to verify completion manually.
+
+The Faculty member may check the student's physical notebook or handwritten assignment in person, or ask the student relevant questions orally.
+
+No digital assignment upload or attachment is required.
+
+Provide two actions:
+
+1. Verify & Approve
+2. Reject / Request Correction
+
+14.4 Verify & Approve
+
+When Faculty clicks "Verify & Approve":
+
+1. Update the student's assignment status to "Completed".
+2. Record the Faculty member who verified it.
+3. Record verification date and time.
+4. Update assignment progress calculations.
+5. Automatically generate a notification for the student.
+
+Student notification example:
+
+"Your assignment 'Normalization' has been verified and approved by Faculty."
+
+The assignment must now appear under Completed Assignments.
+
+14.5 Reject / Request Correction
+
+When Faculty clicks "Reject / Request Correction":
+
+1. Display a form asking for a correction reason.
+2. Require Faculty to enter a short explanation.
+3. Save the correction reason in the database.
+4. Change the assignment status to "Correction Required".
+5. Automatically notify the student.
+
+Student notification example:
+
+"Your assignment 'Normalization' requires correction. Please check the Faculty's feedback and complete the required corrections."
+
+Display the Faculty's correction reason to the student.
+
+Allow the student to review the feedback and declare completion again after making corrections.
+
+The assignment must return to "Awaiting Verification" after the student submits a new completion declaration.
+
+14.6 Assignment Status Rules
+
+Use these exact status rules:
+
+- Pending: Student has not declared completion and the due date has not passed.
+- Overdue: Due date has passed and the assignment is not Faculty-approved.
+- Awaiting Verification: Student has declared completion, but Faculty has not verified it.
+- Completed: Faculty has approved the student's completion.
+- Correction Required: Faculty has rejected the completion and requested corrections.
+
+A student declaration alone must NEVER change an assignment to Completed.
+
+Only Faculty approval can make an assignment officially Completed.
+
+14.7 Student Assignment History
+
+Allow students to view:
+
+- Assignment Title
+- Current Status
+- Completion Declaration Date
+- Faculty Verification Status
+- Faculty Feedback, if correction is required
+- Final Approval Date, if completed
+
+Allow Faculty to view the verification history for each student's assignment.
+
+14.8 Database Requirements
+
+Update the existing student_assignments table or create an appropriate related table if required.
+
+Store relevant information, including:
+
+- Student ID
+- Assignment ID
+- Completion Declaration Status
+- Completion Declaration Date and Time
+- Faculty Verification Status
+- Verified By Faculty ID
+- Verification Date and Time
+- Correction Reason
+- Updated At
+
+Use proper foreign keys, indexes, and database constraints.
+
+Maintain the relationship between the student, assignment, and responsible Faculty member.
+
+Do not create duplicate student-assignment records.
+
+14.9 Integration with Smart Notification System
+
+Integrate this workflow with the existing notifications table and notification functionality.
+
+Automatically generate notifications for:
+
+- Faculty when a student declares an assignment completed.
+- Student when Faculty approves the assignment.
+- Student when Faculty requests corrections.
+
+Each notification must have an individual Read/Unread status.
+
+Update the unread notification badge count dynamically.
+
+Do not create a separate notification system for assignment verification.
+
+14.10 Assignment Progress Calculation
+
+Assignment progress must be calculated using Faculty-approved assignments only.
+
+Formula:
+
+Verified Completed Assignments / Total Assigned Assignments × 100
+
+Assignments in the following states must NOT be counted as completed:
+
+- Pending
+- Overdue
+- Awaiting Verification
+- Correction Required
+
+Update the Student Dashboard and Academic Progress Report using the correct database status.
+
+14.11 Important Restrictions
+
+- No assignment file uploads.
+- No PDF or Word attachments.
+- No photo uploads.
+- No digital document submission.
+- No WhatsApp communication.
+- No OTP sharing.
+- No fake completion records.
+- No automatic Faculty approval.
+- No completion status without Faculty verification.
+
+14.12 Final Implementation Instruction
+
+This workflow must be fully integrated with the existing Student Panel, Faculty Panel, Assignment Management, Academic Progress Report, and Smart Notification System.
+
+Preserve the existing project architecture and Core PHP + MySQL technology stack.
+
+This section overrides any conflicting earlier assignment completion rules.
+
+Implement the complete workflow with actual PHP backend operations and MySQL database integration.
+
+Test the entire process from student completion declaration to Faculty verification, rejection, correction, re-submission, and final approval.
+
+Do not claim successful verification unless the Faculty has actually approved the assignment.
